@@ -45,10 +45,28 @@ public class GamePanel extends JPanel implements ActionListener{
     }
 
     public void startGame(){
+        if(timer != null){
+            timer.stop();
+        }
         newApple();
         running = true;
         timer = new Timer(delay, this);
         timer.start();
+
+        repaint();
+    }
+
+    public void restartGame(){
+        //reset player snake variables
+        for(int i=0; i < gameUnits; i++){
+            x[i] = 0;
+            y[i] = 0;
+        }
+        bodyParts = 3;
+        applesEaten = 0;
+        direction = 'R';
+        startGame();
+        
     }
 
     public void paintComponent(Graphics g){
@@ -193,6 +211,11 @@ public class GamePanel extends JPanel implements ActionListener{
                     if(direction != 'U'){
                         direction = 'D';
                     }
+                    break;
+                case KeyEvent.VK_SPACE:
+                    if(!running){
+                        restartGame();
+                    }    
                     break;
             }
         }
